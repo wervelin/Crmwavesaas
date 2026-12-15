@@ -5,7 +5,11 @@ import { apiClient } from "@/lib/api/client";
 import type { RuntimeIdentity, RuntimeConfirmation } from "@/lib/system/runtime-identity";
 import type { RodadaDoBanco } from "@/lib/system/update-run";
 
+import type { ReleaseDaComunidade } from "@/lib/system/release-comunidade";
+
 export interface SystemVersion {
+  /** Publicação oficial consultada independentemente da permissão de instalar. */
+  community_release?: ReleaseDaComunidade | null;
   current_version: string;
   identity?: RuntimeIdentity;
   runtime_services?: RuntimeConfirmation["services"] | null;
@@ -112,7 +116,9 @@ export function useSystemVersion(opts?: {
   refetchInterval?:
     | number
     | false
-    | ((query: Query<SystemVersion, Error, SystemVersion, readonly unknown[]>) => number | false | undefined);
+    | ((
+        query: Query<SystemVersion, Error, SystemVersion, readonly unknown[]>,
+      ) => number | false | undefined);
 }) {
   return useQuery({
     queryKey: ["system-version"],

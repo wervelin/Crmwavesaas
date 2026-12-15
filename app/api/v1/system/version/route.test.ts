@@ -4,6 +4,7 @@ import { NextRequest } from "next/server";
 
 import { loadAuthUser } from "@/lib/auth/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { lerReleaseDaComunidade } from "@/lib/system/release-comunidade";
 import { audit } from "@/lib/audit";
 
 vi.mock("@/lib/auth/server", () => ({
@@ -15,6 +16,7 @@ vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: vi.fn() }));
 // A escrita da instalação passa por requirePlatformAdminEscrita (scope 'full' +
 // MFA em dia): o dublê entrega a linha REAL de `platform_admins`, para que a
 // regra rode de verdade em vez de ser encenada.
+vi.mock("@/lib/system/release-comunidade", () => ({ lerReleaseDaComunidade: vi.fn() }));
 const pa = vi.hoisted(() => ({ row: null as Record<string, unknown> | null }));
 vi.mock("@/lib/supabase/server", () => ({
   createClient: async () => ({
@@ -80,6 +82,7 @@ let smtpSelectError: { message: string } | null;
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.mocked(lerReleaseDaComunidade).mockResolvedValue(null);
   pa.row = {
     user_id: "11111111-1111-4111-8111-111111111111",
     scope: "full",
@@ -223,6 +226,8 @@ describe("GET /api/v1/system/version", () => {
     expect(body.data.is_owner).toBe(false);
     expect(body.data.update_available).toBeUndefined();
     expect(body.data.notes).toBeUndefined();
+    expect(lerReleaseDaComunidade).not.toHaveBeenCalled();
+    expect(body.data.community_release).toBeUndefined();
   });
 
   it("entrega o estado completo e a faixa do CHANGELOG para o dono", async () => {
@@ -1312,5 +1317,28 @@ describe("#4955 — release publicada que ainda não pode ser oferecida", () => 
     expect(data.official_latest_version).toBe("");
     expect(data.pending_release_version).toBeNull();
     expect(data.update_available).toBe(false);
+  });
+});
+
+describe("publication notice never authorizes native installation", () => {
+  it("delivers publication to the owner while execution stays unconfirmed", async () => {
+    vi.mocked(loadAuthUser).mockResolvedValue(OWNER as never);
+    versionRow.runtime_confirmation = confirmedRuntime("1.150.0", new Date().toISOString());
+    const snapshot = versionRow.runtime_confirmation as ReturnType<typeof confirmedRuntime>;
+    snapshot.services[0]!.source_verified = false;
+    const publication = {
+      version: "v1.151.0",
+      url: "https://github.com/example/project/releases/tag/v1.151.0",
+      comparison: "unknown" as const,
+    };
+    vi.mocked(lerReleaseDaComunidade).mockResolvedValue(publication);
+    const { GET } = await import("./route");
+    const body = await (await GET(get())).json();
+    expect(body.data.community_release).toEqual(publication);
+    expect(body.data.identity.status).toBe("partial");
+    expect(body.data.current_version).toBe("");
+    expect(body.data.update_available).toBe(false);
+    expect(body.data.force_update_supported).toBe(false);
+    expect(lerReleaseDaComunidade).toHaveBeenCalledWith(null);
   });
 });

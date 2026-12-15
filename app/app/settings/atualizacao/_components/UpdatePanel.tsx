@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { apiClient } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/types";
 import { copyToClipboard } from "@/lib/clipboard";
+import { CommunityReleaseNotice } from "@/components/shell/CommunityReleaseNotice";
 import { useSystemVersion } from "@/hooks/system/useSystemVersion";
 import { markdownParaTextoSimples } from "@/lib/system/changelog";
 import { ehVersaoPublicada, textoDaRodadaDoBanco } from "@/lib/system/update-run";
@@ -989,7 +990,10 @@ function AgendadaParaAJanela({
 }) {
   const t = useT();
   return (
-    <Layout semSmtp={semSmtp} titulo={`${t("Atualização agendada para")} ${horaCurta(scheduledFor)}`}>
+    <Layout
+      semSmtp={semSmtp}
+      titulo={`${t("Atualização agendada para")} ${horaCurta(scheduledFor)}`}
+    >
       <p className="text-sm" data-testid="atualizacao-agendada">
         {t("Anotei o pedido de atualizar para a versão")} <strong>{destino}</strong>.{" "}
         {t(
@@ -1319,6 +1323,9 @@ function InstalledVersion() {
             </li>
           ))}
         </ul>
+      )}
+      {data.is_owner && (!data.update_available || identity?.customized === true) && (
+        <CommunityReleaseNotice release={data.community_release} />
       )}
       {data.is_owner && data.official_latest_version && (
         <p className="mt-1">

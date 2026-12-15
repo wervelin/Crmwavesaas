@@ -25,7 +25,15 @@
       "label": "O que o dono vê"
     }
   ],
-  "mainPath": ["agentsh", "agentroute", "systemversion", "footer", "painel", "updateroute", "runs"],
+  "mainPath": [
+    "agentsh",
+    "agentroute",
+    "systemversion",
+    "footer",
+    "painel",
+    "updateroute",
+    "runs"
+  ],
   "nodes": [
     {
       "id": "agentsh",
@@ -89,7 +97,7 @@
       "col": 2,
       "type": "frontend",
       "label": "Rodapé da sidebar",
-      "sublabel": "aviso só se is_owner E update_available"
+      "sublabel": "dono vê publicação oficial e caminho manual mesmo sem confirmação; não autoriza instalar"
     },
     {
       "id": "painel",
@@ -98,6 +106,14 @@
       "type": "frontend",
       "label": "/app/settings/atualizacao",
       "sublabel": "retrato antigo informa a última conferência · avisos antes do botão"
+    },
+    {
+      "id": "releasecomunidade",
+      "lane": "app",
+      "col": 1,
+      "type": "service",
+      "label": "release-comunidade.ts",
+      "sublabel": "GitHub oficial · GET público cacheado 15 min · valida release estável · indisponível não afirma versão atual"
     }
   ],
   "edges": [
@@ -174,6 +190,24 @@
       "from": "runs",
       "to": "painel",
       "label": "polling 5s — progresso e desfecho"
+    },
+    {
+      "id": "e13",
+      "from": "releasecomunidade",
+      "to": "versionroute",
+      "label": "publicação separada da permissão de instalar"
+    },
+    {
+      "id": "e14",
+      "from": "versionroute",
+      "to": "footer",
+      "label": "community_release: comparação confirmada ou pendente"
+    },
+    {
+      "id": "e15",
+      "from": "versionroute",
+      "to": "painel",
+      "label": "aviso e link de leitura para mudanças oficiais"
     }
   ],
   "cards": [

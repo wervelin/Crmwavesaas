@@ -862,6 +862,15 @@ type CategoriaDeHost =
 type EntradaDeHost = { categoria: CategoriaDeHost; motivo: string };
 
 const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
+  "api.github.com": {
+    categoria: "FORNECEDOR",
+    motivo: "API pública do GitHub consultada por lib/system/release-comunidade.ts para identificar releases oficiais estáveis. Não recebe credenciais nem dados da instalação; o resultado só informa um aviso ao administrador.",
+  },
+  "github.com": {
+    categoria: "CONSOLE",
+    motivo: "Página da release oficial aberta pelo administrador a partir do aviso de atualização manual. Não inicia atualização nem envia credenciais da instalação.",
+  },
+
   // ── amostra de FORMATO: chega à tela como prévia, não é destino de chamada ──
   "loja.exemplo": {
     categoria: "AMOSTRA",

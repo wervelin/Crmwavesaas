@@ -58,6 +58,32 @@ import { TEXTOS_PAREAMENTO_DE_VOZ } from "./pareamento-de-voz";
 type Traducoes = Record<string, Partial<Record<Exclude<Idioma, "pt-BR">, string>>>;
 
 export const DICIONARIO: Traducoes = {
+  "Nova versão oficial disponível": {
+    es: "Nueva versión oficial disponible",
+    en: "New official version available",
+    "pt-PT": "Nova versão oficial disponível",
+  },
+  "Versão oficial publicada": {
+    es: "Versión oficial publicada",
+    en: "Official version published",
+    "pt-PT": "Versão oficial publicada",
+  },
+  "Ver mudanças no GitHub": {
+    es: "Ver cambios en GitHub",
+    en: "View changes on GitHub",
+    "pt-PT": "Ver alterações no GitHub",
+  },
+  "Revise as mudanças oficiais antes de atualizar sua instalação personalizada manualmente.": {
+    es: "Revisa los cambios oficiales antes de actualizar manualmente tu instalación personalizada.",
+    en: "Review the official changes before manually updating your customized installation.",
+    "pt-PT": "Reveja as alterações oficiais antes de atualizar manualmente a sua instalação personalizada.",
+  },
+  "A comparação com a instalação está pendente. Consulte as mudanças oficiais antes de atualizar manualmente.": {
+    es: "La comparación con la instalación está pendiente. Consulta los cambios oficiales antes de actualizar manualmente.",
+    en: "Comparison with the installation is pending. Review the official changes before updating manually.",
+    "pt-PT": "A comparação com a instalação está pendente. Consulte as alterações oficiais antes de atualizar manualmente.",
+  },
+
   "Consultar indicadores com assistente": { es: "Consultar indicadores con el asistente", en: "Consult indicators with the assistant" },
   "Explica oportunidades e números consultados na organização, sem alterar registros.": { es: "Explica oportunidades y cifras de la organización sin modificar registros.", en: "Explains opportunities and figures from the company’s records." },
   "O assistente avisa que não conseguiu consultar os indicadores da empresa.": { es: "El asistente avisa que no pudo consultar los indicadores de la empresa.", en: "The assistant reports that it could not consult company indicators." },

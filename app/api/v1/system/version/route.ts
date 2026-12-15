@@ -19,6 +19,7 @@ import {
   supportsForcedUpdate,
 } from "@/lib/system/runtime-identity";
 import { extractChangelogRange } from "@/lib/system/changelog";
+import { lerReleaseDaComunidade } from "@/lib/system/release-comunidade";
 import { retratoDoHostVelho } from "@/lib/system/retrato";
 import {
   isRunStale,
@@ -138,6 +139,9 @@ export async function GET(_req: NextRequest): Promise<Response> {
     return ok({ current_version: running, is_owner: false, identity });
   }
 
+  const communityRelease = await lerReleaseDaComunidade(
+    identity.status === "confirmed" ? identity.base_version : null,
+  );
   const latest = version?.latest_version ?? "";
   // ⭐ #4955 — A RELEASE QUE EXISTE E O HOST AINDA NÃO PÔDE OFERECER.
   //
@@ -206,6 +210,7 @@ export async function GET(_req: NextRequest): Promise<Response> {
     identity,
     runtime_services: observation.success ? observation.data.services : null,
     official_latest_version: officialLatest,
+    community_release: communityRelease,
     // #4955 — a release EXISTE (o host viu a tag publicada) e o host ainda não
     // a anuncia porque não tem o que instalar com segurança: imagem ausente ou
     // release incompleta. A tela diz isso — e nunca "é a mais recente" — sem

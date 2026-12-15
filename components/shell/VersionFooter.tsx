@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowCircleUp } from "@/lib/ui/icons";
 import { useT } from "@/hooks/i18n/useT";
 import { useSystemVersion } from "@/hooks/system/useSystemVersion";
+import { CommunityReleaseNotice } from "./CommunityReleaseNotice";
 import { cn } from "@/lib/utils";
 
 /**
@@ -46,6 +47,31 @@ export function VersionFooter({
       )}
     </p>
   );
+  const publicacao = data.community_release;
+  const revisaoManual =
+    data.is_owner &&
+    publicacao &&
+    publicacao.comparison !== "current" &&
+    (personalizada || !alerta);
+  if (revisaoManual) {
+    return (
+      <div className="space-y-2 px-2">
+        {instalada}
+        {collapsed ? (
+          <Link
+            href="/app/settings/atualizacao"
+            onClick={onNavigate}
+            title={`${t("Versão oficial publicada")} · ${publicacao.version}`}
+          >
+            <ArrowCircleUp size={16} aria-hidden />
+            <span className="sr-only">{t("Versão oficial publicada")}</span>
+          </Link>
+        ) : (
+          <CommunityReleaseNotice release={publicacao} />
+        )}
+      </div>
+    );
+  }
   if (!alerta) return instalada;
 
   const novo = data.latest_version?.replace(/^v/i, "") ?? "";
