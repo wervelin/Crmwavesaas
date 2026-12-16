@@ -1535,6 +1535,10 @@ describe("catraca de host de terceiro no código que embarca", () => {
       // Decisão escrita (spec 24, auditoria de site): substring `google.com/maps`
       // comparada no HTML para detectar endereço/mapa — nunca chamada por causa
       // desta regra, nunca exibida.
+      // Decisão escrita: aviso de atualização manual solicitado pelo dono do fork.
+      // O administrador abre a página da release oficial para revisar as mudanças;
+      // este link não executa atualização nem envia credenciais do CRM.
+      "github.com",
       "google.com",
       // Decisão escrita (spec 24, auditoria de site): marca agregador e conta
       // como link social no raio-X — nunca chamada, nunca exibida (a tela mostra
